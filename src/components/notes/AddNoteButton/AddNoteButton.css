@@ -1,0 +1,13 @@
+.addBtn {
+  position: fixed;
+  right: var(--s-24);
+  bottom: var(--s-24);
+
+  width: 55px;
+  height: 55px;
+
+  font-size: 32px;
+
+  background: var(--white);
+  cursor: pointer;
+}

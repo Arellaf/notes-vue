@@ -1,0 +1,34 @@
+.listWrapper {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+
+  background: var(--white);
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+
+  padding: var(--s-12);
+  font-weight: 600;
+  font-size: var(--font-sm);
+
+  color: #6b7280;
+
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-light);
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty {
+  padding: var(--s-16);
+  color: var(--text-muted);
+}

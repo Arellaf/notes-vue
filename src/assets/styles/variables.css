@@ -1,0 +1,32 @@
+:root {
+  /* COLORS */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+
+  --danger: #ef4444;
+  --success: #008b18;
+
+  --border: #e5e7eb;
+  --border-light: #f1f5f9;
+
+  --bg-light: #f9fafb;
+  --white: #ffffff;
+
+  --text-muted: #9ca3af;
+
+  /* BORDER RADIUS */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  /* SPACING */
+  --s-6: 6px;
+  --s-10: 10px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+
+  /* FONT */
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+}
