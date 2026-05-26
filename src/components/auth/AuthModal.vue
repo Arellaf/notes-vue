@@ -1,25 +1,33 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 
-import { useUiStore } from "@/stores/ui.store";
-
 import ModalHeader from "./ModalHeader.vue";
 import AuthForm from "./AuthForm.vue";
 import AuthSwitch from "./AuthSwitch.vue";
 
-const ui = useUiStore();
+const props = defineProps({
+  open: Boolean,
+  mode: String,
+});
+
+const emit = defineEmits([
+  "close",
+  "switch-mode",
+  "set-mode",
+  "set-open",
+]);
 
 const error = ref("");
 const loading = ref(false);
 
 const currentMode = computed({
-  get: () => ui.authMode,
-  set: (val) => (ui.authMode = val),
+  get: () => props.mode,
+  set: (val) => emit("set-mode", val),
 });
 
 const handleEsc = (e) => {
   if (e.key === "Escape") {
-    ui.closeAuth();
+    emit("close");
   }
 };
 
@@ -33,15 +41,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="ui.isAuthOpen" class="overlay">
+  <div v-if="open" class="overlay">
     <div class="modal">
       <ModalHeader
-        :title="
-          ui.authMode === 'login'
-            ? 'Вхід'
-            : 'Реєстрація'
-        "
-        @close="ui.closeAuth"
+        :title="mode === 'login' ? 'Вхід' : 'Реєстрація'"
+        @close="$emit('close')"
       />
 
       <p v-if="error" class="error">
@@ -53,12 +57,12 @@ onBeforeUnmount(() => {
         :loading="loading"
         @set-error="error = $event"
         @set-loading="loading = $event"
-        @close="ui.closeAuth"
+        @close="$emit('close')"
       />
 
       <AuthSwitch
-        :currentMode="ui.authMode"
-        @switch="ui.toggleAuthMode"
+        :currentMode="mode"
+        @switch="$emit('switch-mode')"
       />
     </div>
   </div>

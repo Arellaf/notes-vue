@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch } from "vue";
+import { storeToRefs } from "pinia";
 import { useNotesStore } from "@/stores/notes.store";
 
 import DeleteNoteButton from "../DeleteNoteButton/DeleteNoteButton.vue";
@@ -7,6 +8,8 @@ import EditNoteButton from "../EditNoteButton/EditNoteButton.vue";
 import AddNoteButton from "../AddNoteButton/AddNoteButton.vue";
 
 const notesStore = useNotesStore();
+const { selectedNote } = storeToRefs(notesStore);
+const { saveNote, deleteSelectedNote, selectNote} = notesStore;
 
 const isEditing = ref(false);
 const isCreating = ref(false);
@@ -15,7 +18,7 @@ const title = ref("");
 const content = ref("");
 
 watch(
-  () => notesStore.selectedNote,
+  selectedNote,
   (note) => {
     if (note && !isCreating.value) {
       title.value = note.title;
@@ -29,7 +32,7 @@ watch(
 const handleEditToggle = async () => {
   if (isEditing.value) {
     try {
-      await notesStore.saveNote({
+      await saveNote({
         title: title.value,
         content: content.value,
         isCreating: isCreating.value,
@@ -52,10 +55,9 @@ const handleCancelEdit = () => {
     title.value = "";
     content.value = "";
     isCreating.value = false;
-  } else if (notesStore.selectedNote) {
-    title.value = notesStore.selectedNote.title;
-    content.value =
-      notesStore.selectedNote.content || "";
+  } else if (selectedNote) {
+    title.value = selectedNote.title;
+    content.value = selectedNote.content || "";
   }
 
   isEditing.value = false;
@@ -68,11 +70,11 @@ const handleDelete = async () => {
 
   if (!confirmDelete) return;
 
-  await notesStore.deleteSelectedNote();
+  await deleteSelectedNote();
 };
 
 const handleCreateNote = () => {
-  notesStore.selectedNote = null;
+  selectNote(null);
 
   isCreating.value = true;
   isEditing.value = true;
@@ -97,7 +99,7 @@ const handleCreateNote = () => {
         class="title"
       >
         {{
-          notesStore.selectedNote?.title ||
+          selectedNote?.title ||
           (isCreating
             ? "Нова нотатка"
             : "Виберіть нотатку")
@@ -117,7 +119,7 @@ const handleCreateNote = () => {
       class="content"
     >
       {{
-        notesStore.selectedNote?.content ||
+        selectedNote?.content ||
         "Без тексту"
       }}
     </p>
@@ -125,7 +127,7 @@ const handleCreateNote = () => {
     <div class="footer">
       <template
         v-if="
-          notesStore.selectedNote ||
+          selectedNote ||
           isCreating
         "
       >

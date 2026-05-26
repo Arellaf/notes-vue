@@ -1,17 +1,21 @@
 <script setup>
 import { computed, ref } from "vue";
+import { storeToRefs } from "pinia";
+
 import { useNotesStore } from "@/stores/notes.store";
 
 import NoteItem from "../NoteItem/NoteItem.vue";
 import NoteSortBar from "../NoteSortBar/NoteSortBar.vue";
 
 const notesStore = useNotesStore();
+const { notes, loading, selectedNote } = storeToRefs(notesStore);
+const { selectNote } = notesStore;
 
 const search = ref("");
 const sortBy = ref("updatedAt");
 
 const filteredNotes = computed(() => {
-  return [...notesStore.notes]
+  return [...notes.value]
     .filter((n) =>
       n.title
         .toLowerCase()
@@ -47,7 +51,7 @@ const filteredNotes = computed(() => {
 
     <div class="list">
       <p
-        v-if="notesStore.loading"
+        v-if="loading"
         class="empty"
       >
         Завантаження...
@@ -65,12 +69,9 @@ const filteredNotes = computed(() => {
         :key="note._id"
         :note="note"
         :isActive="
-          note._id ===
-          notesStore.selectedNote?._id
+          note._id === selectedNote?._id
         "
-        @click="
-          notesStore.selectNote(note)
-        "
+        @click="selectNote(note)"
       />
     </div>
   </div>

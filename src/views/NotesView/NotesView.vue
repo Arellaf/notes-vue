@@ -1,5 +1,7 @@
 <script setup>
 import { onMounted, watch } from "vue";
+import { storeToRefs } from "pinia";
+
 import { useAuthStore } from "@/stores/auth.store";
 import { useNotesStore } from "@/stores/notes.store";
 
@@ -9,16 +11,16 @@ import NoteViewer from "@/components/notes/NoteViewer/NoteViewer.vue";
 const auth = useAuthStore();
 const notesStore = useNotesStore();
 
+const { user } = storeToRefs(auth);
+const { loadNotes } = notesStore;
+
 onMounted(() => {
-  notesStore.loadNotes(auth.user);
+  loadNotes(user.value);
 });
 
-watch(
-  () => auth.user,
-  (user) => {
-    notesStore.loadNotes(user);
-  }
-);
+watch(user, (userValue) => {
+  loadNotes(userValue);
+});
 </script>
 
 <template>

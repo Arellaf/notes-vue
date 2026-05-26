@@ -12,6 +12,7 @@ const props = defineProps({
 const emit = defineEmits(["set-error", "set-loading", "close"]);
 
 const auth = useAuthStore();
+const { setUser } = auth;
 
 const {
   email,
@@ -59,7 +60,7 @@ const handleSubmit = async () => {
         password: password.value,
       });
 
-      auth.setUser(user);
+      setUser(user);
     }
 
     emit("close");

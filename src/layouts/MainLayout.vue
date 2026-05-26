@@ -1,28 +1,53 @@
 <script setup>
-import { onMounted } from "vue";
+import { ref, onMounted } from "vue";
+import { storeToRefs } from "pinia";
 
 import Header from "@/components/header/Header.vue";
 import AuthModal from "@/components/auth/AuthModal.vue";
 
 import { useAuthStore } from "@/stores/auth.store";
-import { useUiStore } from "@/stores/ui.store";
 
 const auth = useAuthStore();
-const ui = useUiStore();
+const { user } = storeToRefs(auth);
+const { logout, loadUser } = auth;
+
+const isAuthOpen = ref(false);
+const authMode = ref("login");
+
+const openAuth = () => {
+  authMode.value = "login";
+  isAuthOpen.value = true;
+};
+
+const closeAuth = () => {
+  isAuthOpen.value = false;
+};
+
+const switchAuthMode = () => {
+  authMode.value =
+    authMode.value === "login" ? "register" : "login";
+};
 
 onMounted(() => {
-  auth.loadUser();
+  loadUser();
 });
 </script>
 
 <template>
   <Header
-    :user="auth.user"
-    @login-click="ui.openLogin"
-    @logout="auth.logout"
+    :user="user"
+    @login-click="openAuth"
+    @logout="logout"
   />
 
-  <AuthModal />
+  <AuthModal
+    :open="isAuthOpen"
+    :mode="authMode"
+    @close="closeAuth"
+    @switch-mode="switchAuthMode"
+    @set-mode="authMode = $event"
+    @set-open="isAuthOpen = $event"
+  />
 
   <main class="layout">
     <router-view />

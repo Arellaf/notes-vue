@@ -1,5 +1,4 @@
 <script setup>
-import styles from "./Header.module.css";
 
 defineProps({
   user: Object,
@@ -9,15 +8,15 @@ const emit = defineEmits(["login-click", "logout"]);
 </script>
 
 <template>
-  <header :class="styles.header">
-    <div :class="styles.logo">Notes-App</div>
+  <header class="header">
+    <div class="logo">Notes-App</div>
 
-    <div :class="styles.actions">
+    <div class="actions">
       <template v-if="user">
-        <span :class="styles.nickname">{{ user.nickname }}</span>
+        <span class="nickname">{{ user.nickname }}</span>
 
         <button
-          :class="styles.logoutBtn"
+          class="logoutBtn"
           @click="emit('logout')"
         >
           Вийти
@@ -26,7 +25,7 @@ const emit = defineEmits(["login-click", "logout"]);
 
       <template v-else>
         <button
-          :class="styles.loginBtn"
+          class="loginBtn"
           @click="emit('login-click')"
         >
           Увійти
@@ -35,3 +34,5 @@ const emit = defineEmits(["login-click", "logout"]);
     </div>
   </header>
 </template>
+
+<style scoped src="./Header.css"></style>
